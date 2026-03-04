@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ─────────────────────────────────────────────── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Blood bank palette — deep crimson primary */
+    --background: 0.98 0.005 30;
+    --foreground: 0.12 0.02 25;
+
+    --card: 1 0 0;
+    --card-foreground: 0.12 0.02 25;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.12 0.02 25;
+
+    /* Deep crimson red */
+    --primary: 0.42 0.18 22;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.94 0.012 25;
+    --secondary-foreground: 0.28 0.06 22;
+
+    --muted: 0.95 0.008 25;
+    --muted-foreground: 0.52 0.03 25;
+
+    /* Warm amber accent */
+    --accent: 0.92 0.04 45;
+    --accent-foreground: 0.22 0.06 22;
+
+    --destructive: 0.52 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0.015 25;
+    --input: 0.88 0.015 25;
+    --ring: 0.42 0.18 22;
+
+    /* Charts */
+    --chart-1: 0.46 0.22 22;
+    --chart-2: 0.56 0.18 30;
+    --chart-3: 0.65 0.15 45;
+    --chart-4: 0.35 0.14 10;
+    --chart-5: 0.72 0.12 65;
+
+    /* Sidebar */
+    --sidebar: 0.12 0.03 22;
+    --sidebar-foreground: 0.93 0.02 25;
+    --sidebar-primary: 0.55 0.22 22;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.22 0.06 22;
+    --sidebar-accent-foreground: 0.93 0.02 25;
+    --sidebar-border: 0.26 0.04 22;
+    --sidebar-ring: 0.52 0.18 22;
+
+    /* Custom tokens */
+    --crimson: 0.42 0.18 22;
+    --crimson-light: 0.62 0.16 22;
+    --crimson-deep: 0.28 0.14 22;
+    --blood-shadow: 0 4px 24px oklch(0.42 0.18 22 / 0.15);
+  }
+
+  .dark {
+    --background: 0.1 0.02 22;
+    --foreground: 0.96 0.01 25;
+
+    --card: 0.15 0.025 22;
+    --card-foreground: 0.96 0.01 25;
+
+    --popover: 0.18 0.03 22;
+    --popover-foreground: 0.96 0.01 25;
+
+    --primary: 0.62 0.2 22;
+    --primary-foreground: 0.08 0.02 22;
+
+    --secondary: 0.22 0.04 22;
+    --secondary-foreground: 0.92 0.01 25;
+
+    --muted: 0.2 0.03 22;
+    --muted-foreground: 0.6 0.03 25;
+
+    --accent: 0.28 0.06 35;
+    --accent-foreground: 0.92 0.01 25;
+
+    --destructive: 0.62 0.24 22;
+    --destructive-foreground: 0.08 0.01 22;
+
+    --border: 1 0 0 / 12%;
+    --input: 1 0 0 / 12%;
+    --ring: 0.55 0.2 22;
+
+    --chart-1: 0.65 0.24 22;
+    --chart-2: 0.58 0.18 30;
+    --chart-3: 0.7 0.15 45;
+    --chart-4: 0.48 0.2 10;
+    --chart-5: 0.76 0.12 65;
+
+    --sidebar: 0.08 0.02 22;
+    --sidebar-foreground: 0.94 0.01 25;
+    --sidebar-primary: 0.62 0.2 22;
+    --sidebar-primary-foreground: 0.08 0.02 22;
+    --sidebar-accent: 0.18 0.04 22;
+    --sidebar-accent-foreground: 0.94 0.01 25;
+    --sidebar-border: 1 0 0 / 12%;
+    --sidebar-ring: 0.55 0.2 22;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", sans-serif;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Fraunces", serif;
+    font-optical-sizing: auto;
+  }
+}
+
+/* ─── Custom utilities ──────────────────────────────────── */
+@layer utilities {
+  .font-display {
+    font-family: "Fraunces", serif;
+  }
+
+  .font-body {
+    font-family: "Figtree", sans-serif;
+  }
+
+  .text-crimson {
+    color: oklch(var(--crimson));
+  }
+
+  .bg-crimson {
+    background-color: oklch(var(--crimson));
+  }
+
+  .bg-crimson-light {
+    background-color: oklch(var(--crimson-light));
+  }
+
+  .shadow-blood {
+    box-shadow: var(--blood-shadow);
+  }
+
+  .blood-group-apos { background-color: oklch(0.55 0.22 25); color: white; }
+  .blood-group-aneg { background-color: oklch(0.42 0.18 22); color: white; }
+  .blood-group-bpos { background-color: oklch(0.52 0.2 190); color: white; }
+  .blood-group-bneg { background-color: oklch(0.4 0.16 200); color: white; }
+  .blood-group-abpos { background-color: oklch(0.5 0.2 280); color: white; }
+  .blood-group-abneg { background-color: oklch(0.38 0.16 275); color: white; }
+  .blood-group-opos { background-color: oklch(0.58 0.18 65); color: white; }
+  .blood-group-oneg { background-color: oklch(0.45 0.15 60); color: white; }
+}
